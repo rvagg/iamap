@@ -1,3 +1,9 @@
+## [5.1.16](https://github.com/rvagg/iamap/compare/v5.1.15...v5.1.16) (2026-12-01)
+
+### Trivial Changes
+
+* **deps-dev:** bump semantic-release from 25.0.9 to 26.0.1 ([#102](https://github.com/rvagg/iamap/issues/102)) ([dd6951f](https://github.com/rvagg/iamap/commit/dd6951f233f72a82079d4e43711157bf4a10d75a))
+
 ## [5.1.15](https://github.com/rvagg/iamap/compare/v5.1.14...v5.1.15) (2026-11-02)
 
 ### Trivial Changes
