@@ -1,3 +1,9 @@
+## [5.1.18](https://github.com/rvagg/iamap/compare/v5.1.17...v5.1.18) (2026-12-04)
+
+### Trivial Changes
+
+* **deps-dev:** bump jsdoc4readme from 1.4.0 to 2.0.2 ([#104](https://github.com/rvagg/iamap/issues/104)) ([dc2a1cf](https://github.com/rvagg/iamap/commit/dc2a1cfaa25dea39c352f5815b846e4eedc00688))
+
 ## [5.1.17](https://github.com/rvagg/iamap/compare/v5.1.16...v5.1.17) (2026-12-04)
 
 ### Trivial Changes
