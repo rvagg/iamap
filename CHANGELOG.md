@@ -1,3 +1,9 @@
+## [5.1.17](https://github.com/rvagg/iamap/compare/v5.1.16...v5.1.17) (2026-12-04)
+
+### Trivial Changes
+
+* **deps:** bump the github-actions-minor-patch group with 2 updates ([#105](https://github.com/rvagg/iamap/issues/105)) ([2769de6](https://github.com/rvagg/iamap/commit/2769de62fcd28721faec85b70a572e6e463407c6))
+
 ## [5.1.16](https://github.com/rvagg/iamap/compare/v5.1.15...v5.1.16) (2026-12-01)
 
 ### Trivial Changes
