@@ -124,6 +124,8 @@ _(Note: directories with many 10's of thousands of .js files will be slow to ind
 
 ### Contents
 
+ * [`Store<T>`](#Store__T__)
+ * [`FoundElement`](#FoundElement)
  * [`async iamap.create(store, options[, map][, depth][, data][, signal])`](#iamap__create)
  * [`async iamap.load(store, id[, depth][, options][, signal])`](#iamap__load)
  * [`iamap.registerHasher(hashAlg, hashBytes, hasher)`](#iamap__registerHasher)
@@ -145,6 +147,12 @@ _(Note: directories with many 10's of thousands of .js files will be slow to ind
  * [`iamap.isSerializable(serializable)`](#iamap__isSerializable)
  * [`iamap.fromSerializable(store, id, serializable[, options][, depth])`](#iamap__fromSerializable)
  * [`IAMap.isIAMap(node)`](#IAMap__isIAMap)
+
+<a name="Store__T__"></a>
+### `Store<T>`
+
+<a name="FoundElement"></a>
+### `FoundElement`
 
 <a name="iamap__create"></a>
 ### `async iamap.create(store, options[, map][, depth][, data][, signal])`
@@ -198,7 +206,7 @@ resolves to a `IAMap` instance.
 
 * `store` `(Store<T>)`: A backing store for this Map. See [`iamap.create`](#iamap__create).
 * `id` `(any)`: An content address / ID understood by the backing `store`.
-* `depth` `(number, optional, default=`0`)`
+* `depth` `(number, optional, default=0)`
 * `options` `(Options, optional)`
 * `signal` `(AbortSignal, optional)`: An optional AbortSignal that can be used to cancel the operation
 
@@ -236,7 +244,7 @@ IAMap.
 * `options` `(SetOptions, optional)`: Optional parameters. `signal` can be
   used to abort the operation. `_cachedHash` is for internal use.
 
-* Returns:  `Promise<IAMap<T>>`: A `Promise` containing a new `IAMap` that contains the new key/value pair.
+* Returns: `Promise<IAMap<T>>`: A `Promise` containing a new `IAMap` that contains the new key/value pair.
 
 Asynchronously create a new `IAMap` instance identical to this one but with `key` set to `value`.
 
@@ -248,7 +256,7 @@ Asynchronously create a new `IAMap` instance identical to this one but with `key
 * `options` `(GetOptions, optional)`: Optional parameters. `signal` can be
   used to abort the operation. `_cachedHash` is for internal use.
 
-* Returns:  `Promise<any>`: A `Promise` that resolves to the value being sought if that value exists within this `IAMap`. If the
+* Returns: `Promise<any>`: A `Promise` that resolves to the value being sought if that value exists within this `IAMap`. If the
   key is not found in this `IAMap`, the `Promise` will resolve to `undefined`.
 
 Asynchronously find and return a value for the given `key` if it exists within this `IAMap`.
@@ -260,7 +268,7 @@ Asynchronously find and return a value for the given `key` if it exists within t
   [`IAMap#set`](#IAMap_set) for details about acceptable `key` types.
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `Promise<boolean>`: A `Promise` that resolves to either `true` or `false` depending on whether the `key` exists
+* Returns: `Promise<boolean>`: A `Promise` that resolves to either `true` or `false` depending on whether the `key` exists
   within this `IAMap`.
 
 Asynchronously find and return a boolean indicating whether the given `key` exists within this `IAMap`
@@ -273,7 +281,7 @@ Asynchronously find and return a boolean indicating whether the given `key` exis
 * `options` `(DeleteOptions, optional)`: Optional parameters. `signal` can be
   used to abort the operation. `_cachedHash` is for internal use.
 
-* Returns:  `Promise<IAMap<T>>`: A `Promise` that resolves to a new `IAMap` instance without the given `key` or the same `IAMap`
+* Returns: `Promise<IAMap<T>>`: A `Promise` that resolves to a new `IAMap` instance without the given `key` or the same `IAMap`
   instance if `key` does not exist within it.
 
 Asynchronously create a new `IAMap` instance identical to this one but with `key` and its associated
@@ -284,7 +292,7 @@ value removed. If the `key` does not exist within this `IAMap`, this instance of
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `Promise<number>`: A `Promise` with a `number` indicating the number of key/value pairs within this `IAMap` instance.
+* Returns: `Promise<number>`: A `Promise` with a `number` indicating the number of key/value pairs within this `IAMap` instance.
 
 Asynchronously count the number of key/value pairs contained within this `IAMap`, including its children.
 
@@ -293,7 +301,7 @@ Asynchronously count the number of key/value pairs contained within this `IAMap`
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncGenerator<Uint8Array>`: An async iterator that yields keys. All keys will be in `Uint8Array` format regardless of which
+* Returns: `AsyncGenerator<Uint8Array>`: An async iterator that yields keys. All keys will be in `Uint8Array` format regardless of which
   format they were inserted via `set()`.
 
 Asynchronously emit all keys that exist within this `IAMap`, including its children. This will cause a full
@@ -304,7 +312,7 @@ traversal of all nodes.
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncGenerator<any>`: An async iterator that yields values.
+* Returns: `AsyncGenerator<any>`: An async iterator that yields values.
 
 Asynchronously emit all values that exist within this `IAMap`, including its children. This will cause a full
 traversal of all nodes.
@@ -314,7 +322,7 @@ traversal of all nodes.
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncGenerator<{key: Uint8Array, value: any}>`: An async iterator that yields objects with the properties `key` and `value`.
+* Returns: `AsyncGenerator<{key: Uint8Array, value: any}>`: An async iterator that yields objects with the properties `key` and `value`.
 
 Asynchronously emit all { key, value } pairs that exist within this `IAMap`, including its children. This will
 cause a full traversal of all nodes.
@@ -324,7 +332,7 @@ cause a full traversal of all nodes.
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncGenerator<any>`: An async iterator that yields the ID of this `IAMap` and all of its children. The type of ID is
+* Returns: `AsyncGenerator<any>`: An async iterator that yields the ID of this `IAMap` and all of its children. The type of ID is
   determined by the backing store which is responsible for generating IDs upon `save()` operations.
 
 Asynchronously emit the IDs of this `IAMap` and all of its children.
@@ -332,7 +340,7 @@ Asynchronously emit the IDs of this `IAMap` and all of its children.
 <a name="IAMap_toSerializable"></a>
 ### `IAMap#toSerializable()`
 
-* Returns:  `SerializedNode|SerializedRoot`: An object representing the internal state of this local `IAMap` node, including its links to child nodes
+* Returns: `SerializedNode|SerializedRoot`: An object representing the internal state of this local `IAMap` node, including its links to child nodes
   if any.
 
 Returns a serialisable form of this `IAMap` node. The internal representation of this local node is copied into a plain
@@ -377,7 +385,7 @@ by the backing store. We use `Array.isArray()` and `store.isLink()` to perform t
 <a name="IAMap_directEntryCount"></a>
 ### `IAMap#directEntryCount()`
 
-* Returns:  `number`: A number representing the number of local entries.
+* Returns: `number`: A number representing the number of local entries.
 
 Calculate the number of entries locally stored by this node. Performs a scan of local buckets and adds up
 their size.
@@ -385,7 +393,7 @@ their size.
 <a name="IAMap_directNodeCount"></a>
 ### `IAMap#directNodeCount()`
 
-* Returns:  `number`: A number representing the number of direct child nodes
+* Returns: `number`: A number representing the number of direct child nodes
 
 Calculate the number of child nodes linked by this node. Performs a scan of the local entries and tallies up the
 ones containing links to child nodes.
@@ -393,7 +401,7 @@ ones containing links to child nodes.
 <a name="IAMap_isInvariant"></a>
 ### `async IAMap#isInvariant()`
 
-* Returns:  `Promise<boolean>`: A Promise with a boolean value indicating whether this IAMap is correctly formatted.
+* Returns: `Promise<boolean>`: A Promise with a boolean value indicating whether this IAMap is correctly formatted.
 
 Asynchronously perform a check on this node and its children that it is in canonical format for the current data.
 As this uses `size()` to calculate the total number of entries in this node and its children, it performs a full
@@ -405,7 +413,7 @@ A `false` result from this method suggests a flaw in the implemetation.
 
 * `id` `(any)`: An optional ID for the instantiated IAMap node. See [`iamap.fromSerializable`](#iamap__fromSerializable).
 * `serializable` `(any)`: The serializable form of an IAMap node to be instantiated.
-* `depth` `(number, optional, default=`0`)`: The depth of the IAMap node. See [`iamap.fromSerializable`](#iamap__fromSerializable).
+* `depth` `(number, optional, default=0)`: The depth of the IAMap node. See [`iamap.fromSerializable`](#iamap__fromSerializable).
 
 A convenience shortcut to [`iamap.fromSerializable`](#iamap__fromSerializable) that uses this IAMap node instance's backing `store` and
 configuration `options`. Intended to be used to instantiate child IAMap nodes from a root IAMap node.
@@ -415,7 +423,7 @@ configuration `options`. Intended to be used to instantiate child IAMap nodes fr
 
 * `serializable` `(any)`: An object that may be a serialisable form of an IAMap root node
 
-* Returns:  `boolean`: An indication that the serialisable form is or is not an IAMap root node
+* Returns: `boolean`: An indication that the serialisable form is or is not an IAMap root node
 
 Determine if a serializable object is an IAMap root type, can be used to assert whether a data block is
 an IAMap before trying to instantiate it.
@@ -425,7 +433,7 @@ an IAMap before trying to instantiate it.
 
 * `serializable` `(any)`: An object that may be a serialisable form of an IAMap node
 
-* Returns:  `boolean`: An indication that the serialisable form is or is not an IAMap node
+* Returns: `boolean`: An indication that the serialisable form is or is not an IAMap node
 
 Determine if a serializable object is an IAMap node type, can be used to assert whether a data block is
 an IAMap node before trying to instantiate it.
@@ -440,12 +448,12 @@ This should pass for both root nodes as well as child nodes
   required for downstream purposes it should be provided, if the value is `null` or `undefined`, `node.id` will
   be `null` but will remain writable.
 * `serializable` `(any)`: The serializable form of an IAMap node to be instantiated
-* `options` `(Options, optional, default=`null`)`: An options object for IAMap child node instantiation. Will be ignored for root
+* `options` `(Options, optional, default=null)`: An options object for IAMap child node instantiation. Will be ignored for root
   node instantiation (where `depth` = `0`) See [`iamap.create`](#iamap__create).
-* `depth` `(number, optional, default=`0`)`: The depth of the IAMap node. Where `0` is the root node and any `>0` number is a child
+* `depth` `(number, optional, default=0)`: The depth of the IAMap node. Where `0` is the root node and any `>0` number is a child
   node.
 
-* Returns:  `IAMap<T>`
+* Returns: `IAMap<T>`
 
 Instantiate an IAMap from a valid serialisable form of an IAMap node. The serializable should be the same as
 produced by [`IAMap#toSerializable`](#IAMap_toSerializable).
@@ -459,7 +467,7 @@ a non-`0` `depth` parameter.
 
 * `node` `(IAMap<T>|any)`
 
-* Returns:  `boolean`
+* Returns: `boolean`
 
 ## License and Copyright
 
