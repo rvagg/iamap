@@ -146,6 +146,10 @@ declare class KV {
      */
     toSerializable(): SerializedKV;
 }
+declare namespace KV {
+    var _a: (obj: SerializedKV) => KV;
+    export { _a as fromSerializable };
+}
 declare class Element {
     bucket: KV[] | null;
     link: any;
@@ -160,6 +164,10 @@ declare class Element {
      * @returns {SerializedElement}
      */
     toSerializable(): SerializedElement;
+}
+declare namespace Element {
+    var _b: (isLink: IsLink, obj: any) => Element;
+    export { _b as fromSerializable };
 }
 /**
  * Immutable Asynchronous Map
